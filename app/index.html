@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CloudOps | Kubernetes Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">K</div>
+
+            <div>
+                <strong>CloudOps</strong>
+                <span>Project</span>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-label">WORKSPACE</p>
+
+            <a href="#" class="nav-item active">
+                <span>⌂</span>
+                Overview
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>◈</span>
+                Kubernetes
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>◇</span>
+                Deployments
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>◌</span>
+                Pods
+            </a>
+
+            <p class="nav-label">OBSERVABILITY</p>
+
+            <a href="#" class="nav-item">
+                <span>⌁</span>
+                Metrics
+            </a>
+
+            <a href="#" class="nav-item">
+                <span>◉</span>
+                Monitoring
+            </a>
+
+            <p class="nav-label">PROJECT</p>
+
+            <a href="#" class="nav-item">
+                <span>⚙</span>
+                Configuration
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="cluster-mini">
+                <div class="pulse"></div>
+
+                <div>
+                    <strong>Cluster Online</strong>
+                    <span>minikube</span>
+                </div>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="avatar">DM</div>
+
+                <div>
+                    <strong>DevOps Lab</strong>
+                    <span>Development</span>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main -->
+    <main class="main">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div>
+                <span class="breadcrumb">PROJECTS / CLOUD-NATIVE</span>
+                <h1>Infrastructure Overview</h1>
+            </div>
+
+            <div class="topbar-actions">
+
+                <div class="environment">
+                    <span class="environment-dot"></span>
+                    Development
+                </div>
+
+                <button class="icon-button">⌕</button>
+
+                <button class="profile-button">
+                    M
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Content -->
+        <div class="content">
+
+            <!-- Hero -->
+            <section class="hero">
+
+                <div class="hero-main">
+
+                    <div class="hero-label">
+                        <span class="live-dot"></span>
+                        SYSTEM OPERATIONAL
+                    </div>
+
+                    <h2>
+                        Cloud-Native Application
+                        <br>
+                        Deployment Platform
+                    </h2>
+
+                    <p>
+                        Kubernetes-powered application deployment with
+                        automated scaling, self-healing and observability.
+                    </p>
+
+                    <div class="hero-actions">
+                        <button class="primary-button">
+                            View Deployment
+                            <span>→</span>
+                        </button>
+
+                        <button class="secondary-button">
+                            View Documentation
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="hero-visual">
+
+                    <div class="cluster-ring ring-one"></div>
+                    <div class="cluster-ring ring-two"></div>
+
+                    <div class="cluster-core">
+                        <div class="core-icon">K</div>
+                        <strong>3</strong>
+                        <span>Running Pods</span>
+                    </div>
+
+                    <div class="node node-one">P1</div>
+                    <div class="node node-two">P2</div>
+                    <div class="node node-three">P3</div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Metrics -->
+            <section class="metrics">
+
+                <div class="metric">
+                    <span class="metric-title">CLUSTER STATUS</span>
+
+                    <div class="metric-value">
+                        <span class="online-indicator"></span>
+                        Ready
+                    </div>
+
+                    <span class="metric-description">
+                        Kubernetes control plane
+                    </span>
+                </div>
+
+
+                <div class="metric">
+                    <span class="metric-title">ACTIVE PODS</span>
+
+                    <div class="metric-value">
+                        3 / 3
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-fill" style="width: 100%"></div>
+                    </div>
+
+                    <span class="metric-description">
+                        Desired replicas available
+                    </span>
+                </div>
+
+
+                <div class="metric">
+                    <span class="metric-title">DEPLOYMENT</span>
+
+                    <div class="metric-value">
+                        v2.0
+                    </div>
+
+                    <span class="metric-tag">
+                        STABLE
+                    </span>
+
+                    <span class="metric-description">
+                        Rolling update strategy
+                    </span>
+                </div>
+
+
+                <div class="metric">
+                    <span class="metric-title">UPTIME</span>
+
+                    <div class="metric-value">
+                        99.9%
+                    </div>
+
+                    <span class="metric-description">
+                        Application availability
+                    </span>
+                </div>
+
+            </section>
+
+
+            <!-- Main Grid -->
+            <section class="dashboard-grid">
+
+
+                <!-- Deployment -->
+                <div class="panel deployment-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <span class="panel-kicker">KUBERNETES</span>
+                            <h3>Deployment Health</h3>
+                        </div>
+
+                        <button class="more">•••</button>
+
+                    </div>
+
+
+                    <div class="deployment-status">
+
+                        <div class="deployment-icon">
+                            K8s
+                        </div>
+
+                        <div class="deployment-info">
+                            <strong>devops-dashboard</strong>
+                            <span>project3 / deployment</span>
+                        </div>
+
+                        <div class="healthy-badge">
+                            Healthy
+                        </div>
+
+                    </div>
+
+
+                    <div class="replica-section">
+
+                        <div class="replica-header">
+                            <span>Replica distribution</span>
+                            <strong>3 / 3</strong>
+                        </div>
+
+                        <div class="replica-bar">
+
+                            <div class="replica active">
+                                <span>Pod 01</span>
+                                <small>Running</small>
+                            </div>
+
+                            <div class="replica active">
+                                <span>Pod 02</span>
+                                <small>Running</small>
+                            </div>
+
+                            <div class="replica active">
+                                <span>Pod 03</span>
+                                <small>Running</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="deployment-details">
+
+                        <div>
+                            <span>Strategy</span>
+                            <strong>RollingUpdate</strong>
+                        </div>
+
+                        <div>
+                            <span>Service</span>
+                            <strong>NodePort</strong>
+                        </div>
+
+                        <div>
+                            <span>Namespace</span>
+                            <strong>project3</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Monitoring -->
+                <div class="panel monitoring-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <span class="panel-kicker">OBSERVABILITY</span>
+                            <h3>Resource Overview</h3>
+                        </div>
+
+                        <span class="monitoring-status">
+                            Monitoring
+                        </span>
+
+                    </div>
+
+
+                    <div class="resource">
+
+                        <div class="resource-top">
+                            <span>CPU Usage</span>
+                            <strong>24%</strong>
+                        </div>
+
+                        <div class="resource-track">
+                            <div class="resource-value cpu"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="resource">
+
+                        <div class="resource-top">
+                            <span>Memory Usage</span>
+                            <strong>38%</strong>
+                        </div>
+
+                        <div class="resource-track">
+                            <div class="resource-value memory"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="resource">
+
+                        <div class="resource-top">
+                            <span>Network</span>
+                            <strong>12.4 MB/s</strong>
+                        </div>
+
+                        <div class="resource-track">
+                            <div class="resource-value network"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="monitoring-footer">
+
+                        <div>
+                            <span>Metrics</span>
+                            <strong>Prometheus</strong>
+                        </div>
+
+                        <div>
+                            <span>Visualization</span>
+                            <strong>Grafana</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Deployment Timeline -->
+                <div class="panel timeline-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <span class="panel-kicker">DELIVERY</span>
+                            <h3>Deployment Pipeline</h3>
+                        </div>
+
+                        <span class="pipeline-status">
+                            Successful
+                        </span>
+
+                    </div>
+
+
+                    <div class="timeline">
+
+                        <div class="timeline-step completed">
+
+                            <div class="timeline-dot">✓</div>
+
+                            <div>
+                                <strong>GitHub</strong>
+                                <span>Source committed</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="timeline-line"></div>
+
+
+                        <div class="timeline-step completed">
+
+                            <div class="timeline-dot">✓</div>
+
+                            <div>
+                                <strong>Jenkins</strong>
+                                <span>Pipeline executed</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="timeline-line"></div>
+
+
+                        <div class="timeline-step completed">
+
+                            <div class="timeline-dot">✓</div>
+
+                            <div>
+                                <strong>Docker</strong>
+                                <span>Image built</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="timeline-line"></div>
+
+
+                        <div class="timeline-step completed">
+
+                            <div class="timeline-dot">✓</div>
+
+                            <div>
+                                <strong>Kubernetes</strong>
+                                <span>Deployment successful</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Platform -->
+                <div class="panel platform-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <span class="panel-kicker">PLATFORM</span>
+                            <h3>Cloud-Native Stack</h3>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stack-list">
+
+                        <div class="stack-item">
+                            <span class="stack-icon docker">D</span>
+                            <div>
+                                <strong>Docker</strong>
+                                <span>Container runtime</span>
+                            </div>
+                            <b>Ready</b>
+                        </div>
+
+                        <div class="stack-item">
+                            <span class="stack-icon kube">K</span>
+                            <div>
+                                <strong>Kubernetes</strong>
+                                <span>Container orchestration</span>
+                            </div>
+                            <b>Ready</b>
+                        </div>
+
+                        <div class="stack-item">
+                            <span class="stack-icon prometheus">P</span>
+                            <div>
+                                <strong>Prometheus</strong>
+                                <span>Metrics collection</span>
+                            </div>
+                            <b>Planned</b>
+                        </div>
+
+                        <div class="stack-item">
+                            <span class="stack-icon grafana">G</span>
+                            <div>
+                                <strong>Grafana</strong>
+                                <span>Observability dashboard</span>
+                            </div>
+                            <b>Planned</b>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Footer information -->
+            <section class="project-footer">
+
+                <div>
+                    <span>PROJECT</span>
+                    <strong>Cloud-Native Application Deployment & Monitoring</strong>
+                </div>
+
+                <div>
+                    <span>ENVIRONMENT</span>
+                    <strong>Minikube / Kubernetes</strong>
+                </div>
+
+                <div>
+                    <span>VERSION</span>
+                    <strong>v2.0.0</strong>
+                </div>
+
+                <div>
+                    <span>STATUS</span>
+                    <strong class="footer-status">● Operational</strong>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

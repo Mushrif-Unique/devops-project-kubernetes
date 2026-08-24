@@ -1,0 +1,24 @@
+# Environment files
+.env
+.env.*
+
+# Kubernetes local/secrets
+*.secret.yaml
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Node
+node_modules/
+
+# Build output
+dist/
+build/
