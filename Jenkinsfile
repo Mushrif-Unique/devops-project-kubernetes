@@ -1,11 +1,15 @@
 pipeline {
     agent any
 
+    environment {
+        DOCKER_IMAGE = 'nawasmushrif/devops-project3'
+    }
+
     stages {
 
         stage('Checkout') {
             steps {
-                echo 'Checking out Project 3 source code...'
+                checkout scm
             }
         }
 
@@ -21,8 +25,8 @@ pipeline {
             steps {
                 sh '''
                     docker build \
-                        -t nawasmushrif/devops-project3:${BUILD_NUMBER} \
-                        ./app
+                      -t ${DOCKER_IMAGE}:${BUILD_NUMBER} \
+                      ./app
                 '''
             }
         }
@@ -32,15 +36,37 @@ pipeline {
                 sh 'docker images | grep devops-project3'
             }
         }
+
+        stage('Push to Docker Hub') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-credentials',
+                        usernameVariable: 'DOCKER_USERNAME',
+                        passwordVariable: 'DOCKER_PASSWORD'
+                    )
+                ]) {
+                    sh '''
+                        echo "$DOCKER_PASSWORD" | docker login \
+                          -u "$DOCKER_USERNAME" \
+                          --password-stdin
+
+                        docker push ${DOCKER_IMAGE}:${BUILD_NUMBER}
+
+                        docker logout
+                    '''
+                }
+            }
+        }
     }
 
     post {
         success {
-            echo 'Project 3 pipeline completed successfully!'
+            echo 'Project 3 CI pipeline completed successfully!'
         }
 
         failure {
-            echo 'Project 3 pipeline failed.'
+            echo 'Project 3 CI pipeline failed.'
         }
     }
 }
