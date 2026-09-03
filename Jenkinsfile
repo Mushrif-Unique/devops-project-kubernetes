@@ -21,8 +21,8 @@ pipeline {
             steps {
                 sh '''
                     docker build \
-                      -t nawasmushrif/devops-project3:${BUILD_NUMBER} \
-                      .
+                        -t nawasmushrif/devops-project3:${BUILD_NUMBER} \
+                        ./app
                 '''
             }
         }
