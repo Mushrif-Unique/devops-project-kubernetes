@@ -1,14 +1,20 @@
 pipeline {
+    agent none
 
-    agent any
+    options {
+        skipDefaultCheckout(true)
+    }
 
     environment {
-        IMAGE_NAME = "nawasmushrif/devops-project3"
+        DOCKER_IMAGE = "nawasmushrif/devops-project3"
+        IMAGE_TAG = "${BUILD_NUMBER}"
     }
 
     stages {
 
         stage('Checkout') {
+            agent any
+
             steps {
                 echo 'Checking out Project 3 source code...'
                 checkout scm
@@ -16,6 +22,8 @@ pipeline {
         }
 
         stage('Environment Check') {
+            agent any
+
             steps {
                 sh 'git --version'
                 sh 'docker --version'
@@ -24,22 +32,28 @@ pipeline {
         }
 
         stage('Build Docker Image') {
+            agent any
+
             steps {
-                sh '''
-                    docker build -t $IMAGE_NAME:$BUILD_NUMBER ./app
-                '''
+                sh """
+                    docker build -t ${DOCKER_IMAGE}:${IMAGE_TAG} ./app
+                """
             }
         }
 
         stage('Docker Image Check') {
+            agent any
+
             steps {
-                sh '''
+                sh """
                     docker images | grep devops-project3
-                '''
+                """
             }
         }
 
         stage('Push to Docker Hub') {
+            agent any
+
             steps {
                 withCredentials([
                     usernamePassword(
@@ -48,13 +62,11 @@ pipeline {
                         passwordVariable: 'DOCKER_PASSWORD'
                     )
                 ]) {
-                    sh '''
-                        echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
-
-                        docker push $IMAGE_NAME:$BUILD_NUMBER
-
+                    sh """
+                        echo \$DOCKER_PASSWORD | docker login -u \$DOCKER_USERNAME --password-stdin
+                        docker push ${DOCKER_IMAGE}:${IMAGE_TAG}
                         docker logout
-                    '''
+                    """
                 }
             }
         }
@@ -65,10 +77,7 @@ pipeline {
             }
 
             steps {
-
                 echo 'Deploying application to Kubernetes...'
-
-                checkout scm
 
                 bat '''
                     kubectl apply -f k8s\\namespace.yaml
@@ -78,9 +87,9 @@ pipeline {
                     kubectl apply -f k8s\\service.yaml
                 '''
 
-                bat '''
-                    kubectl set image deployment/devops-dashboard devops-dashboard=%IMAGE_NAME%:%BUILD_NUMBER% -n project3
-                '''
+                bat """
+                    kubectl set image deployment/devops-dashboard devops-dashboard=${DOCKER_IMAGE}:${IMAGE_TAG} -n project3
+                """
             }
         }
 
@@ -90,15 +99,10 @@ pipeline {
             }
 
             steps {
-
                 echo 'Verifying Kubernetes deployment...'
 
                 bat '''
-                    kubectl rollout status deployment/devops-dashboard -n project3 --timeout=120s
-                '''
-
-                bat '''
-                    kubectl get deployment -n project3
+                    kubectl rollout status deployment/devops-dashboard -n project3
                     kubectl get pods -n project3
                     kubectl get services -n project3
                 '''
