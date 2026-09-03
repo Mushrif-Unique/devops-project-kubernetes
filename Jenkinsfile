@@ -58,15 +58,27 @@ pipeline {
                 }
             }
         }
+
+        stage('Kubernetes Connection Test') {
+            agent {
+                label 'windows-k8s'
+            }
+
+            steps {
+                bat 'kubectl cluster-info'
+                bat 'kubectl get nodes'
+                bat 'kubectl get pods -n project3'
+            }
+        }
     }
 
     post {
         success {
-            echo 'Project 3 CI pipeline completed successfully!'
+            echo 'Project 3 CI/CD pipeline completed successfully!'
         }
 
         failure {
-            echo 'Project 3 CI pipeline failed.'
+            echo 'Project 3 CI/CD pipeline failed.'
         }
     }
 }
