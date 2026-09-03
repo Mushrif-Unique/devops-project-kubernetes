@@ -1,14 +1,16 @@
 pipeline {
+
     agent any
 
     environment {
-        DOCKER_IMAGE = 'nawasmushrif/devops-project3'
+        IMAGE_NAME = "nawasmushrif/devops-project3"
     }
 
     stages {
 
         stage('Checkout') {
             steps {
+                echo 'Checking out Project 3 source code...'
                 checkout scm
             }
         }
@@ -24,16 +26,16 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 sh '''
-                    docker build \
-                      -t ${DOCKER_IMAGE}:${BUILD_NUMBER} \
-                      ./app
+                    docker build -t $IMAGE_NAME:$BUILD_NUMBER ./app
                 '''
             }
         }
 
         stage('Docker Image Check') {
             steps {
-                sh 'docker images | grep devops-project3'
+                sh '''
+                    docker images | grep devops-project3
+                '''
             }
         }
 
@@ -47,11 +49,9 @@ pipeline {
                     )
                 ]) {
                     sh '''
-                        echo "$DOCKER_PASSWORD" | docker login \
-                          -u "$DOCKER_USERNAME" \
-                          --password-stdin
+                        echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_USERNAME" --password-stdin
 
-                        docker push ${DOCKER_IMAGE}:${BUILD_NUMBER}
+                        docker push $IMAGE_NAME:$BUILD_NUMBER
 
                         docker logout
                     '''
@@ -59,15 +59,49 @@ pipeline {
             }
         }
 
-        stage('Kubernetes Connection Test') {
+        stage('Deploy to Kubernetes') {
             agent {
                 label 'windows-k8s'
             }
 
             steps {
-                bat 'kubectl cluster-info'
-                bat 'kubectl get nodes'
-                bat 'kubectl get pods -n project3'
+
+                echo 'Deploying application to Kubernetes...'
+
+                checkout scm
+
+                bat '''
+                    kubectl apply -f k8s\\namespace.yaml
+                    kubectl apply -f k8s\\configmap.yaml
+                    kubectl apply -f k8s\\secret.yaml
+                    kubectl apply -f k8s\\deployment.yaml
+                    kubectl apply -f k8s\\service.yaml
+                '''
+
+                bat '''
+                    kubectl set image deployment/devops-dashboard devops-dashboard=%IMAGE_NAME%:%BUILD_NUMBER% -n project3
+                '''
+            }
+        }
+
+        stage('Verify Kubernetes Deployment') {
+            agent {
+                label 'windows-k8s'
+            }
+
+            steps {
+
+                echo 'Verifying Kubernetes deployment...'
+
+                bat '''
+                    kubectl rollout status deployment/devops-dashboard -n project3 --timeout=120s
+                '''
+
+                bat '''
+                    kubectl get deployment -n project3
+                    kubectl get pods -n project3
+                    kubectl get services -n project3
+                '''
             }
         }
     }
